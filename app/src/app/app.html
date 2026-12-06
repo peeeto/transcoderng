@@ -1,0 +1,13 @@
+<main class="container">
+  <h1>Transcoderng</h1>
+
+  @for (group of groups; track group.title) {
+    <app-action-group [group]="group" [form]="form" [busy]="busy()" (run)="run($event)" />
+  }
+
+  @if (status(); as s) {
+    <p class="status" [class]="s.kind" role="status">{{ s.message }}</p>
+  }
+
+  <app-editor [(value)]="value" />
+</main>

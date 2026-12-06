@@ -1,0 +1,53 @@
+<section>
+  <h2 class="title">
+    @if (group().link; as link) {
+      <a [href]="link" target="_blank" rel="noopener">{{ group().title }}</a>
+    } @else {
+      {{ group().title }}
+    }
+  </h2>
+
+  @if (group().options; as options) {
+    <div class="options" [formGroup]="form()">
+      @for (key of options; track key) {
+        @let field = meta[key];
+        <div class="field" [title]="field.hint ?? ''">
+          <label [for]="key">{{ field.label }}</label>
+          @switch (field.type) {
+            @case ('select') {
+              <select [formControlName]="key" [id]="key">
+                @for (n of field.choices; track n) {
+                  <option [ngValue]="n">{{ n }}</option>
+                }
+              </select>
+            }
+            @case ('textarea') {
+              <textarea [formControlName]="key" [id]="key" rows="2"></textarea>
+            }
+            @case ('number') {
+              <input type="number" [formControlName]="key" [id]="key" />
+            }
+            @default {
+              <input type="text" [formControlName]="key" [id]="key" />
+            }
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <div class="actions">
+    @for (action of group().actions; track action.id) {
+      <button
+        type="button"
+        class="btn"
+        [id]="action.id"
+        [title]="action.title ?? ''"
+        [disabled]="busy()"
+        (click)="run.emit(action)"
+      >
+        {{ action.label }}
+      </button>
+    }
+  </div>
+</section>
